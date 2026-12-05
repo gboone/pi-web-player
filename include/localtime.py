@@ -1,5 +1,8 @@
 from datetime import datetime
 import subprocess
+import sys
+
+PLATFORM = sys.platform
 
 def getUptime(pretty=True):
     if PLATFORM == "linux" and pretty == True:

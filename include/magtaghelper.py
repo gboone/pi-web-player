@@ -5,11 +5,13 @@ from icalendar import Calendar, Event
 
 def time_of_day():
   now = datetime.now()
-  if 4 < now.hour < 12:
+  if 0 <= now.hour < 4:
+      return "Night"
+  elif 4 <= now.hour < 12:
       return "Morning"
-  elif 12 < now.hour < 18:
+  elif 12 <= now.hour < 18:
       return "Afternoon"
-  elif 18 < now.hour < 21:
+  elif 18 <= now.hour < 21:
       return "Evening"
   else:
       return "Night"
@@ -18,7 +20,7 @@ def day_of_week():
     now = today()
     weekday_int = now['weekday_int']
     weekday = now['weekday']
-    if weekday_int in (0,6):
+    if int(weekday_int) in (0, 6):
         return (weekday, True)
     else:
         return (weekday, False)
@@ -58,11 +60,9 @@ def today_lunch(lunch_url, lunch_paths, lunch_params):
     grains = [grain['MenuItemDescription'] for grain in lunch_doc['GRAINS']]
   except (NameError, KeyError):
       grains = []
-  for entree in entrees:
-        if "wow butter meal" in entree.lower():
-          entrees.remove(entree)
-        if "cheese stick" in entree.lower():
-            entrees.remove(entree)
+  entrees = [e for e in entrees 
+             if "wow butter meal" not in e.lower() 
+             and "cheese stick" not in e.lower()]
   theLunch = {"entrees": entrees, "veggies": veggies, "fruits": fruits, "grains": grains}
   return theLunch
 

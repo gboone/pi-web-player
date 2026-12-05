@@ -81,7 +81,7 @@ def radioStreamQueryArgs(request, status, player, UNSUPPORTED, PLATFORM):
             print("{}} Would have set to {}%".format(UNSUPPORTED, volume))
         # else adjust the volume.
         else:
-            setVol = "pulsemixer --set-volume ' {}%".format(volume)
+            setVol = f"pulsemixer --set-volume {volume}%"
             subprocess.check_output(setVol, shell=True)
     else:
         status['status'] = "playing" if player.is_playing() else "stopped"

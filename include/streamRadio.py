@@ -1,12 +1,15 @@
 import vlc
 
+# Shared VLC instance for all media players. Creating multiple instances
+# is resource-intensive; one instance can manage many media players.
+_VLC_INSTANCE = vlc.Instance()
+
 
 # Create a VLC list player for a stream URL. Returns the list player;
 # use getState()/describeState() to inspect playback health.
 def createPlayer(streamURL):
-    Instance = vlc.Instance()
-    MediaList = Instance.media_list_new([streamURL])
-    list_player = Instance.media_list_player_new()
+    MediaList = _VLC_INSTANCE.media_list_new([streamURL])
+    list_player = _VLC_INSTANCE.media_list_player_new()
     list_player.set_media_list(MediaList)
     return list_player
 

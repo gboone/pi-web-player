@@ -39,8 +39,9 @@ def getTheWeather(baseurl, latitude, longitude, params):
         (45, 48),  # 8 = fog and stuff
   )
   current_weather_icon = next(
-    i for i, t in enumerate(WMO_CODE_TO_ICON) 
-    if current_weather_code in t
+    (i for i, t in enumerate(WMO_CODE_TO_ICON) 
+     if current_weather_code in t),
+    -1  # Default to -1 if weather code not found
   )
   # Daily forecast readout:
   # Same as with Current, the Daily variables appear in the order listed
